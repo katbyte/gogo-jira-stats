@@ -347,14 +347,14 @@ func GraphRepoOpenIssuesDaily(theCache *cache.Cache, outPath string, from, to ti
 			"#9FDA3A", // Yellowish Green
 		}),
 
-		charts.WithToolboxOpts(opts.Toolbox{Show: true}),
+		charts.WithToolboxOpts(opts.Toolbox{Show: opts.Bool(true)}),
 		charts.WithTooltipOpts(opts.Tooltip{
-			Show:      true,
+			Show:      opts.Bool(true),
 			Trigger:   "axis",
 			TriggerOn: "mousemove",
 		}),
 		charts.WithLegendOpts(opts.Legend{
-			Show: true,
+			Show: opts.Bool(true),
 			Top:  "bottom",
 			Left: "center", // nolint:misspell
 		}),
@@ -364,9 +364,9 @@ func GraphRepoOpenIssuesDaily(theCache *cache.Cache, outPath string, from, to ti
 	graph.SetXAxis(xAxis)
 
 	prStackOps := []charts.SeriesOpts{
-		charts.WithAreaStyleOpts(opts.AreaStyle{Opacity: 0.8}),
+		charts.WithAreaStyleOpts(opts.AreaStyle{Opacity: opts.Float(0.8)}),
 		charts.WithLineChartOpts(opts.LineChart{Stack: "prs"}),
-		charts.WithLineStyleOpts(opts.LineStyle{Width: 1, Opacity: 0.9}),
+		charts.WithLineStyleOpts(opts.LineStyle{Width: 1, Opacity: opts.Float(0.9)}),
 	}
 
 	for _, status := range allStatuses {

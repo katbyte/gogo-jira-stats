@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/google/go-github/v45/github"
+	"github.com/google/go-github/v93/github"
 	"github.com/hashicorp/go-retryablehttp"
 	"github.com/katbyte/go-kt/clog"
 	"golang.org/x/oauth2"
@@ -114,5 +114,11 @@ func (t Token) NewClient() (*github.Client, context.Context) {
 		retryClient.HTTPClient = oauth2.NewClient(ctx, t)
 	}
 
-	return github.NewClient(retryClient.StandardClient()), ctx
+	client, err := github.NewClient(github.WithHTTPClient(retryClient.StandardClient()))
+	if err != nil {
+		// only reachable if a client option fails, which WithHTTPClient never does
+		clog.Log.Fatalf("creating github client: %v", err)
+	}
+
+	return client, ctx
 }

@@ -3,7 +3,7 @@ package gh
 import (
 	"fmt"
 
-	"github.com/google/go-github/v45/github"
+	"github.com/google/go-github/v93/github"
 	"github.com/katbyte/go-kt/clog"
 )
 

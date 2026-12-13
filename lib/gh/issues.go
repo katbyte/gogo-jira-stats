@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strconv"
 
-	"github.com/google/go-github/v45/github"
+	"github.com/google/go-github/v93/github"
 	"github.com/katbyte/go-kt/clog"
 )
 
@@ -25,20 +25,20 @@ func (r Repo) ListAllIssues(state string, cb func([]*github.Issue, *github.Respo
 	}
 
 	for {
-		clog.Log.Debugf("Listing all issues for %s/%s (Page %d)...", r.Owner, r.Name, opts.Page)
+		clog.Log.Debugf("Listing all issues for %s/%s (Page %d)...", r.Owner, r.Name, opts.ListOptions.Page)
 		prs, resp, err := client.Issues.ListByRepo(ctx, r.Owner, r.Name, opts)
 		if err != nil {
-			return fmt.Errorf("unable to list issues for %s/%s (Page %d): %w", r.Owner, r.Name, opts.Page, err)
+			return fmt.Errorf("unable to list issues for %s/%s (Page %d): %w", r.Owner, r.Name, opts.ListOptions.Page, err)
 		}
 
 		if err = cb(prs, resp); err != nil {
-			return fmt.Errorf("callback failed for %s/%s (Page %d): %w", r.Owner, r.Name, opts.Page, err)
+			return fmt.Errorf("callback failed for %s/%s (Page %d): %w", r.Owner, r.Name, opts.ListOptions.Page, err)
 		}
 
 		if resp.NextPage == 0 {
 			break
 		}
-		opts.Page = resp.NextPage
+		opts.ListOptions.Page = resp.NextPage
 	}
 
 	return nil
